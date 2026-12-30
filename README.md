@@ -12,8 +12,8 @@
 
 本项目以开源语音识别模型 **SenseVoice-Small** 为主要研究对象，围绕短音频推理延迟、批处理吞吐与流式分块展开优化与评测，同时核验识别准确率（CER）。
 
-- **基础版（单机 CPU）**：在无独显的 Fedora ThinkPad 上完成 PyTorch FP32 基线、ONNX Runtime 图优化与线程调优、INT8 量化、长度分桶批处理以及流式分块流水线，并使用 `perf` 采集 CPI、Cache Miss 等硬件指标，对照 Roofline 模型分析瓶颈。
-- **进阶版（GPU 加速对比）**：在两台配备 NVIDIA 独立显卡的 Windows 笔记本上测试 PyTorch FP32/FP16 与 ONNX Runtime CUDA 推理性能，对比 CPU 与 GPU 在不同 batch 规模下的延迟、吞吐和硬件利用率差异。
+- **基础版（单机 CPU，成员 A 独占 Fedora ThinkPad）**：完成 PyTorch FP32 基线、ONNX Runtime 图优化与 CPU Memory Arena、INT8 量化、纯 NumPy CTC 解码以及 `taskset` 线程强扩展，并使用 `perf` 采集 CPI 与 Cache Miss 对照 Roofline 模型分析瓶颈。
+- **进阶版（GPU + 批处理/流式，成员 B 独占 Windows B）**：在配备 NVIDIA 独显的 Windows B 笔记本上完成 PyTorch FP32/FP16 与 ONNX Runtime CUDA 对比、短音频随机 vs 长度分桶批处理、流式分块与队列流水线、回归单元测试及全量图表汇总。
 
 ## 目录结构
 
@@ -31,8 +31,8 @@ coa-speech-docs/
 
 | 机器 | 系统 | 硬件角色 | 主要任务 |
 | :--- | :--- | :--- | :--- |
-| ThinkPad | Fedora Linux | 纯 CPU（无独显） | 基础版评测、`perf` 硬件计数与 Roofline 分析 |
-| 笔记本 A | Windows | CPU + NVIDIA GPU | 进阶版 GPU 评测、批处理与量化验证 |
-| 笔记本 B | Windows | CPU + NVIDIA GPU | 进阶版复现、流式分块评测与图表整理 |
+| ThinkPad | Fedora Linux | 纯 CPU（成员 A 独占） | 基础版 CPU 评测、`taskset` 线程扩展、`perf` 硬件计数与 Roofline 分析 |
+| 笔记本 B | Windows | CPU + NVIDIA GPU（成员 B 独占） | 进阶版 GPU 评测、批处理分桶、流式流水线、单元测试与图表汇总 |
+| 笔记本 A | Windows | CPU + NVIDIA GPU（成员 A 备用） | 前期环境与冒烟验证、可选辅助开发，不作为主流程阻塞节点 |
 
 > 具体 CPU 型号、核数、内存、GPU 型号、驱动及软件版本将在环境就绪后记录于 `logs/` 与实验设置章节。
