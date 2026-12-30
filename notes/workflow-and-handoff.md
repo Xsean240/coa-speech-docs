@@ -17,7 +17,7 @@
   2. export_onnx.py / bench_ort.py            2. bench_gpu.py（FP32/FP16/ORT-CUDA）
   3. profile_hw.py / run_perf_fedora.sh       3. bench_batch.py（随机 vs 长度分桶）
   4. run_fedora_all.sh 全量采集 CPU + perf    4. bench_stream.py（分块 + 队列流水线）
-  5. Roofline 分析 + 上游 PR (fix/<topic>)    5. test_exp_pipeline.py + run_win_all.ps1
+  5. Roofline 分析 + AI 使用验证记录          5. test_exp_pipeline.py + run_win_all.ps1
   6. report/sec2、sec4a、sec6                 6. plot_results.py 出图 + sec1/3/4b/5
           │                                         │
           └──────────────────┬──────────────────────┘
@@ -36,10 +36,10 @@
 
 ## 3. 成员 50/50 互斥文件与任务矩阵
 
-| 维度 | 成员 A（Fedora CPU 基础版 + 硬件剖析 + 上游 PR） | 成员 B（Windows B GPU 进阶版 + 批处理/流式 + 数据/测试/出图） |
+| 维度 | 成员 A（Fedora CPU 基础版 + 硬件剖析） | 成员 B（Windows B GPU 进阶版 + 批处理/流式 + 数据/测试/出图） |
 | :--- | :--- | :--- |
-| 核心仓 `SenseVoice` | `exp/common.py`、`exp/bench_baseline.py`、`exp/export_onnx.py`、`exp/bench_ort.py`、`exp/profile_hw.py`、`scripts/run_perf_fedora.sh`、`scripts/run_fedora_all.sh`、基于 `upstream/main` 的 `fix/<topic>` 上游 PR | `exp/prepare_data.py`、`exp/eval_cer.py`、`exp/bench_gpu.py`、`exp/bench_batch.py`、`exp/bench_stream.py`、`tests/test_exp_pipeline.py`、`scripts/run_win_all.ps1` |
-| 资料仓 `coa-speech-docs` | `logs/env_fedora.txt`、`logs/env_win_a.txt`、`logs/fedora-thinkpad_*.json`、`logs/perf_fedora_*.txt`、`notes/roofline-analysis.md` | `data/DATA_SOURCES.md` 补全、`logs/env_win_b.txt`、`logs/win-b_*.json`、`figures/plot_results.py` 及汇总图表、`discussions/02-results-review.md` |
+| 核心仓 `SenseVoice` | `exp/common.py`、`exp/bench_baseline.py`、`exp/export_onnx.py`、`exp/bench_ort.py`、`exp/profile_hw.py`、`scripts/run_perf_fedora.sh`、`scripts/run_fedora_all.sh` | `exp/prepare_data.py`、`exp/eval_cer.py`、`exp/bench_gpu.py`、`exp/bench_batch.py`、`exp/bench_stream.py`、`tests/test_exp_pipeline.py`、`scripts/run_win_all.ps1` |
+| 资料仓 `coa-speech-docs` | `logs/env_fedora.txt`、`logs/env_win_a.txt`、`logs/fedora-thinkpad_*.json`、`logs/perf_fedora_*.txt`、`notes/roofline-analysis.md`、`notes/ai-usage-log.md` | `data/DATA_SOURCES.md` 补全、`logs/env_win_b.txt`、`logs/win-b_*.json`、`figures/plot_results.py` 及汇总图表、`discussions/02-results-review.md` |
 | 分章节报告 `report/` | `sec2_method.md`、`sec4a_cpu_roofline.md`、`sec6_ai.md` | `sec1_background.md`、`sec3_setup.md`、`sec4b_gpu_batch_stream.md`、`sec5_conclusion.md` |
 
 ## 4. 零同步接口与数据契约
@@ -93,4 +93,4 @@
 
 1. **分章节写作防冲突**：`coa-speech-docs/report/` 下按成员归属维护独立章节文件（`sec1` 至 `sec6`），最终合稿时再统一汇总到课程 Word/LaTeX 模板导出 PDF。
 2. **账号与提交粒度**：双方在各自机器上核对本人 GitHub 对应的 `user.name` / `user.email`，保持小步、原子化提交，commit 信息简明扼要。
-3. **分支与互审**：功能用 `feat/<module>`，文档日志用 `docs/<topic>`，向上游 PR 必须从 `upstream/main` 切 `fix/<topic>`；每完成独立模块即提 PR，由另一位成员 Review 合并。
+3. **分支与互审**：功能用 `feat/<module>`，文档与日志用 `docs/<topic>` / `logs/<topic>`；本项目不向上游 `QwenAudio/SenseVoice` 提交 PR，每完成独立模块即向本 Fork `main` 提组内 PR，由另一位成员 Review 并以 `Create a merge commit` 合并。
