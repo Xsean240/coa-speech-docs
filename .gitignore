@@ -1,0 +1,30 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Raw audio datasets and model weights (reproduce via scripts instead)
+*.wav
+*.mp3
+*.flac
+*.tar.gz
+*.zip
+*.onnx
+*.pt
+*.pth
+*.bin
