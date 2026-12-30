@@ -1,0 +1,18 @@
+# started on Wed Dec 30 13:12:54 2026
+
+
+ Performance counter stats for 'taskset -c 0-3 /home/m0tis/study/com-component/coa-speech/.venv/bin/python exp/bench_ort.py --onnx-dir ./outputs_onnx --quantize --manifest /home/m0tis/study/com-component/coa-speech/local_data/aishell1/data_aishell/manifest.jsonl --threads 4 --warmup 2 --repeats 1 --machine fedora-thinkpad --config-name perf-ort-int8 --output outputs_perf/ort_int8.json':
+
+   599,863,412,406      cycles:u                                                              
+ 1,110,070,847,205      instructions:u                                                        
+    34,774,658,198      cache-references:u                                                    
+     3,902,393,291      cache-misses:u                                                        
+   <not supported>      LLC-loads:u                                                           
+   <not supported>      LLC-load-misses:u                                                     
+
+      86.053054410 seconds time elapsed
+
+     323.797629000 seconds user
+       1.456852000 seconds sys
+
+

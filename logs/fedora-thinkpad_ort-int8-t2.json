@@ -1,0 +1,36 @@
+{
+  "machine": "fedora-thinkpad",
+  "config": "ort-int8-t2",
+  "device": "cpu",
+  "dtype": "int8",
+  "threads": 2,
+  "batch_size": 1,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 200,
+  "total_audio_s": 1020.286,
+  "e2e_time_s": 132.9076,
+  "infer_time_s": 126.6851,
+  "rtf": 0.12417,
+  "latency_ms": {
+    "mean": 633.425,
+    "p50": 582.595,
+    "p95": 1002.303
+  },
+  "e2e_latency_ms": {
+    "mean": 664.538,
+    "p50": 611.374,
+    "p95": 1051.805
+  },
+  "throughput_audio_s_per_s": 8.054,
+  "peak_rss_mb": 658.18,
+  "peak_vram_mb": null,
+  "cer": 0.0519,
+  "extra": {
+    "cpu_mem_arena": true,
+    "graph_opt": "all",
+    "inter_threads": 1,
+    "numpy_ctc": true
+  },
+  "timestamp": "2026-12-30T04:50:09.260416+00:00"
+}

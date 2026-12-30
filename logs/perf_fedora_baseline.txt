@@ -1,0 +1,18 @@
+# started on Wed Dec 30 13:05:55 2026
+
+
+ Performance counter stats for 'taskset -c 0-3 /home/m0tis/study/com-component/coa-speech/.venv/bin/python exp/bench_baseline.py --manifest /home/m0tis/study/com-component/coa-speech/local_data/aishell1/data_aishell/manifest.jsonl --device cpu --threads 4 --warmup 2 --repeats 1 --machine fedora-thinkpad --config-name perf-baseline --output outputs_perf/baseline.json':
+
+ 1,196,787,962,125      cycles:u                                                              
+ 1,276,764,371,381      instructions:u                                                        
+    77,901,652,138      cache-references:u                                                    
+     9,514,405,917      cache-misses:u                                                        
+   <not supported>      LLC-loads:u                                                           
+   <not supported>      LLC-load-misses:u                                                     
+
+     180.413413406 seconds time elapsed
+
+     646.588368000 seconds user
+       4.591694000 seconds sys
+
+
