@@ -7,5 +7,17 @@ ram_gib: 31.7
 gpu: NVIDIA GeForce RTX 4070 Laptop GPU
 gpu_vram_mib: 8188
 nvidia_driver: 617.71
-base_python: 3.13.5 (Anaconda)
-notes: Dedicated conda env (Python 3.10/3.11 + CUDA PyTorch + funasr + onnxruntime-gpu) to be recorded after package installation.
+cuda_umd: 13.4
+conda_env: sensevoice (Python 3.11.18)
+torch: 2.11.0+cu128
+torchaudio: 2.11.0+cu128
+funasr: 1.5.0
+modelscope: 1.40.3
+onnx: 1.24.0
+onnxruntime_gpu: 1.32.0 (CUDAExecutionProvider, TensorrtExecutionProvider, CPUExecutionProvider)
+numpy: 2.4.6
+librosa: 0.11.0
+kaldi_native_fbank: 1.24.0
+sentencepiece: 0.2.3
+model_cache: G:\modelscope_cache
+notes: Windows non-ASCII user directory triggers sentencepiece file open error; place ModelScope cache under an ASCII path (e.g. G:\modelscope_cache).
