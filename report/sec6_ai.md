@@ -25,4 +25,19 @@
 4. **版本控制与审计留痕**：
    - 全程按小步原子提交、分支隔离与组内 PR 互审（`Create a merge commit`）推进；每次推送前核查 `git status` 与大文件检查，确保无音频与模型权重误提交。
 
-> **[成员 B 补充位]**：成员 B 可在此补充 Windows B（GPU / 批处理 / 流式 / 绘图）环节中的 AI 使用与验证记录。
+## 6.3 分环节 AI 参与情况（成员 B / Windows GPU 端）
+
+| 项目环节 | AI 辅助内容 | 人工控制与边界 |
+| :--- | :--- | :--- |
+| 环境与 CUDA EP 排查 | 定位 `onnxruntime-gpu` 未把 CUDA 13 DLL 目录前置到 `PATH` 导致静默回退 CPU 的问题，在 `exp/bench_gpu.py` 中增加 `setup_cuda_dll_path()` 并在建会话后断言 `providers[0] == "CUDAExecutionProvider"`；固定 `numpy 2.5.5` 规避 `np.row_stack` 移除导致的 librosa 导入失败 | 人工核对 `logs/env_win_b.txt`、`torch.cuda.is_available()` 与 ORT provider 列表；所有命令在 `PYTHONUTF8=1` 下复跑确认 |
+| 测试集与指标脚本 | 实现 `exp/prepare_data.py` 确定性 200 条抽样（与成员 A 独立生成结果 SHA256 一致）与 `exp/eval_cer.py` 微平均 CER 核算 | 抽样公式由组内讨论锁定；CER 复用仓库内置 `compute_cer.py` 的 `normalize_zh` 与 `edist`，人工复核与成员 A 的 baseline 数值一致（5.22%，157/3008） |
+| GPU 后端、批处理与流式评测 | 编写并运行 `exp/bench_gpu.py`、`exp/bench_batch.py`、`exp/bench_stream.py`，覆盖 PyTorch FP32/FP16/BF16、ORT-CUDA、随机/分桶批处理、固定窗/VAD 分块与串行/队列流水线共 20 组正式配置 | 严格遵守“严禁编造数值”，所有数字来自真实 GPU 运行日志；FP16 数值溢出（CER 21.81%）与流式准确率下降（CER 13.53%–14.60%）等负结果均如实保留并写入报告 |
+| 测试、复现与汇总绘图 | 编写 `tests/test_exp_pipeline.py`（27 项 pytest，含日志契约校验）、`scripts/run_win_all.ps1`（`-Smoke` 冒烟与全量复现）、`figures/plot_results.py`（7 组图表直接读取原始日志）与报告 B 侧章节 | 冒烟与全量运行零报错后才提交；图表逐张目视核对；所有报告引用的数值与日志逐项比对（见 `discussions/02-results-review.md`） |
+
+## 6.4 成员 B 侧防幻觉与复核措施
+
+1. **真实运行、禁止估算**：20 份 `logs/win-b_*.json` 全部由正式配置（`warmup=5`、`repeats=3`）真实运行产生，报告与图表脚本不写死任何数值。
+2. **单元测试与契约校验**：27 项 pytest 覆盖随机/分桶排序与输出还原、固定窗/VAD 分块边界、CER 规范化与冻结 JSON 契约，并扫描 `logs/win-b_*.json` 全部 20 份确认字段完整、`cer` 非空。
+3. **端到端冒烟复现**：`powershell -ExecutionPolicy Bypass -File scripts/run_win_all.ps1 -Smoke` 实测 10 个冒烟配置 + CER 回填零报错。
+4. **交叉复核**：`discussions/02-results-review.md` 记录了全部 30 份日志的口径一致性、自洽性检查（`infer_time_s / total_audio_s == rtf` 等）及 6 项异常/权衡的解释。
+5. **版本控制留痕**：成员 B 全部代码与日志经功能分支（`feat/data-and-cer`、`feat/gpu-and-batch`、`feat/streaming-and-tests`、`docs/figures-and-report-b`）+ 组内 PR 合并，提交作者与邮箱统一为 `jywang <3495746272@qq.com>`，保留完整提交历史与 AI 使用记录。
