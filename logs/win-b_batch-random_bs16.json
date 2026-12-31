@@ -1,0 +1,52 @@
+{
+  "machine": "win-b",
+  "config": "batch-random_bs16",
+  "device": "cuda:0",
+  "dtype": "fp32",
+  "threads": null,
+  "batch_size": 16,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 200,
+  "total_audio_s": 1020.286,
+  "e2e_time_s": 4.1458,
+  "infer_time_s": 2.3205,
+  "rtf": 0.00227,
+  "latency_ms": {
+    "mean": 178.496,
+    "p50": 175.165,
+    "p95": 213.218
+  },
+  "e2e_latency_ms": {
+    "mean": 318.91,
+    "p50": 314.354,
+    "p95": 370.686
+  },
+  "throughput_audio_s_per_s": 439.693,
+  "peak_rss_mb": 1602.68,
+  "peak_vram_mb": 2070.0,
+  "cer": 0.0519,
+  "extra": {
+    "backend": "onnxruntime",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnx_file": "model.onnx",
+    "onnx_source": "FP32 exported from official iic/SenseVoiceSmall (upstream export.py flow)",
+    "graph_opt": "all",
+    "numpy_ctc": true,
+    "order": "random",
+    "seed": 42,
+    "batch_count": 13,
+    "latency_scope": "per_batch",
+    "valid_frame_ratio": 0.60953,
+    "padding_frame_ratio": 0.39047,
+    "valid_frames": 17018,
+    "padded_frames": 27920,
+    "utt_per_s": 86.19,
+    "per_utt_latency_ms_mean": 11.602,
+    "vram_method": "cudaMemGetInfo delta (torch.cuda.mem_get_info)"
+  },
+  "timestamp": "2026-12-31T12:12:26.431182+00:00"
+}

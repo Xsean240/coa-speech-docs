@@ -1,0 +1,35 @@
+{
+  "machine": "win-b",
+  "config": "gpu-pt-fp32",
+  "device": "cuda:0",
+  "dtype": "fp32",
+  "threads": null,
+  "batch_size": 1,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 200,
+  "total_audio_s": 1020.286,
+  "e2e_time_s": 8.8672,
+  "infer_time_s": 8.2539,
+  "rtf": 0.00809,
+  "latency_ms": {
+    "mean": 41.269,
+    "p50": 40.376,
+    "p95": 48.969
+  },
+  "e2e_latency_ms": {
+    "mean": 44.336,
+    "p50": 43.352,
+    "p95": 51.969
+  },
+  "throughput_audio_s_per_s": 123.613,
+  "peak_rss_mb": 2615.03,
+  "peak_vram_mb": 939.2,
+  "cer": 0.0522,
+  "extra": {
+    "backend": "pytorch",
+    "amp": null,
+    "torch_version": "2.16.0+cu132"
+  },
+  "timestamp": "2026-12-31T12:07:46.192362+00:00"
+}

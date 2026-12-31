@@ -1,0 +1,44 @@
+{
+  "machine": "win-b",
+  "config": "gpu-ort-cuda",
+  "device": "cuda:0",
+  "dtype": "fp32",
+  "threads": null,
+  "batch_size": 1,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 200,
+  "total_audio_s": 1020.286,
+  "e2e_time_s": 8.5158,
+  "infer_time_s": 6.5961,
+  "rtf": 0.00646,
+  "latency_ms": {
+    "mean": 32.98,
+    "p50": 33.209,
+    "p95": 38.855
+  },
+  "e2e_latency_ms": {
+    "mean": 42.579,
+    "p50": 42.156,
+    "p95": 51.625
+  },
+  "throughput_audio_s_per_s": 154.68,
+  "peak_rss_mb": 1602.59,
+  "peak_vram_mb": 1046.0,
+  "cer": 0.0522,
+  "extra": {
+    "backend": "onnxruntime",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnx_file": "model.onnx",
+    "onnx_source": "FP32 exported from official iic/SenseVoiceSmall (upstream export.py flow)",
+    "graph_opt": "all",
+    "numpy_ctc": true,
+    "vram_method": "cudaMemGetInfo delta (torch.cuda.mem_get_info)",
+    "vram_baseline_mb": 1081.5,
+    "onnxruntime_version": "1.32.0"
+  },
+  "timestamp": "2026-12-31T12:09:51.131093+00:00"
+}
