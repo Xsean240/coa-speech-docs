@@ -1,0 +1,34 @@
+machine: win-b (Member B laptop)
+date: 2026-12-31
+os: Microsoft Windows 11 家庭中文版 (NT 10.0.26300) Build 26300
+cpu: Intel(R) Core(TM) i7-14650HX
+physical_cores: 16
+logical_processors: 24
+cache_l2_mib: 24
+cache_l3_mib: 30
+ram_gib: 15.78 (DDR5-5600)
+gpu: NVIDIA GeForce RTX 4060 Laptop GPU
+gpu_vram_mib: 8188
+gpu_compute_capability: 8.9
+nvidia_driver: 616.56 (Windows driver 32.0.16.1656)
+cuda_umd: 13.4
+venv: D:\coa-speech\.venv-win (Python 3.12.10 via uv; system Python 3.13.9 at D:\develop\python)
+torch: 2.16.0+cu132 (bundled CUDA runtime 13.2)
+torchaudio: 2.11.1+cu132
+onnxruntime_gpu: 1.32.0 (TensorrtExecutionProvider, CUDAExecutionProvider, CPUExecutionProvider)
+funasr: 1.5.0
+modelscope: 1.40.3
+onnx: 1.24.0
+numpy: 2.6.0
+librosa: 1.0.1
+kaldi_native_fbank: 1.24.0
+sentencepiece: 0.2.3
+soundfile: 0.14.0
+psutil: 7.2.2
+matplotlib: 3.11.2
+pyyaml: 6.0.5
+huggingface_hub: 2.9.0
+scipy: 1.18.1
+model_cache: D:\modelscope_cache
+data_dir: D:\coa-speech\local_data\aishell1 (outside Git)
+notes: torch.cuda.is_available()=True on RTX 4060 Laptop (8 GiB). ORT CUDA EP requires the CUDA 13 runtime DLLs bundled in the venv (Lib/site-packages/nvidia/cu13/bin/x86_64 and Lib/site-packages/nvidia/cudnn/bin) to be prepended to PATH before importing onnxruntime; otherwise the provider falls back to CPUExecutionProvider. Verified with a tiny MatMul InferenceSession returning providers ['CUDAExecutionProvider', 'CPUExecutionProvider'].
