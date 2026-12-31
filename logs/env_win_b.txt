@@ -19,7 +19,7 @@ onnxruntime_gpu: 1.32.0 (TensorrtExecutionProvider, CUDAExecutionProvider, CPUEx
 funasr: 1.5.0
 modelscope: 1.40.3
 onnx: 1.24.0
-numpy: 2.6.0
+numpy: 2.5.5 (numba 0.68.1 / llvmlite 0.50.0; numpy 2.6.0 lacks np.row_stack required by numba -> breaks librosa import)
 librosa: 1.0.1
 kaldi_native_fbank: 1.24.0
 sentencepiece: 0.2.3
@@ -27,6 +27,7 @@ soundfile: 0.14.0
 psutil: 7.2.2
 matplotlib: 3.11.2
 pyyaml: 6.0.5
+pytest: 9.2.0 (unit tests in tests/test_exp_pipeline.py)
 huggingface_hub: 2.9.0
 scipy: 1.18.1
 model_cache: D:\modelscope_cache
