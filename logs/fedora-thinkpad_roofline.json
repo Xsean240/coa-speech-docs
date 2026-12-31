@@ -1,0 +1,53 @@
+{
+  "machine": "fedora-thinkpad",
+  "timestamp": "2026-12-30T03:50:04.191482+00:00",
+  "cpu": {
+    "platform": "Linux-7.3.4-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16,
+    "model_name": "AMD Ryzen 7 PRO 5850U with Radeon Graphics",
+    "simd_flags": [
+      "avx2",
+      "fma"
+    ]
+  },
+  "memory_bandwidth": {
+    "array_mb": 128,
+    "copy_gb_s": 27.4,
+    "triad_gb_s": 10.66
+  },
+  "graphs": {
+    "fp32": {
+      "onnx_file": "model.onnx",
+      "file_size_mib": 894.18,
+      "seq_len_frames": 67,
+      "weight_bytes": 935996668,
+      "weight_mib": 892.64,
+      "linear_gflops": 31.2358,
+      "conv_gflops": 0.0528,
+      "total_gflops": 31.2886,
+      "arithmetic_intensity_flop_per_byte": 33.43,
+      "key_ops": {
+        "MatMul": 421,
+        "Conv": 70
+      }
+    },
+    "int8": {
+      "onnx_file": "model_quant.onnx",
+      "file_size_mib": 230.04,
+      "seq_len_frames": 67,
+      "weight_bytes": 238426199,
+      "weight_mib": 227.38,
+      "linear_gflops": 31.2358,
+      "conv_gflops": 0.0528,
+      "total_gflops": 31.2886,
+      "arithmetic_intensity_flop_per_byte": 131.23,
+      "key_ops": {
+        "MatMul": 140,
+        "MatMulInteger": 281,
+        "DynamicQuantizeLinear": 281,
+        "Conv": 70
+      }
+    }
+  }
+}
