@@ -1,0 +1,39 @@
+machine: fedora-thinkpad (Member A ThinkPad X13 Gen 2a, 20XHA001CD)
+date: 2026-12-30
+os: Fedora Linux 44 (KDE Plasma Desktop Edition)
+kernel: 7.3.4-200.fc44.x86_64 (#1 SMP PREEMPT_DYNAMIC)
+arch: x86_64
+cpu: AMD Ryzen 7 PRO 5850U with Radeon Graphics (Zen 3)
+physical_cores: 8
+logical_processors: 16
+threads_per_core: 2
+cpu_freq_mhz: min 407.4 / base 1901.0 (boost enabled)
+cache_l1d: 256 KiB (8 instances)
+cache_l1i: 256 KiB (8 instances)
+cache_l2: 4 MiB (8 instances)
+cache_l3: 16 MiB (1 instance)
+isa_simd: sse4_2, avx, avx2, fma, f16c
+ram_gib: 14.44 (usable; 16 GiB physical with integrated GPU reservation)
+swap_gib: 8.0
+gpu: none (integrated AMD Radeon Graphics only; CPU-only evaluation)
+perf: 7.3.4-200.fc44.x86_64
+taskset: util-linux 2.41.6
+perf_event_paranoid: 2
+kptr_restrict: 0
+venv: /home/m0tis/study/com-component/coa-speech/.venv (Python 3.12.10 via uv; system Python 3.14.11)
+torch: 2.16.0+cpu
+torchaudio: 2.11.1+cpu
+funasr: 1.5.0
+modelscope: 1.40.3
+onnx: 1.24.0
+onnxruntime: 1.32.0 (CPUExecutionProvider, AzureExecutionProvider)
+numpy: 2.5.5
+librosa: 1.0.1
+kaldi_native_fbank: 1.24.0
+sentencepiece: 0.2.3
+soundfile: 0.14.0
+psutil: 7.2.2
+matplotlib: 3.11.2
+pyyaml: 6.0.5
+model_cache: /home/m0tis/.cache/modelscope
+notes: Under kernel.perf_event_paranoid=2, perf stat only collects user-space (:u) core counters (cycles, instructions, cache-references, cache-misses); AMD Zen 3 legacy LLC-loads/LLC-load-misses report <not supported>, while amd_l3 uncore L3 counters (l3_cache_accesses, l3_misses) require kernel.perf_event_paranoid=-1.
