@@ -43,9 +43,18 @@ CPU 基线（`exp/bench_baseline.py`）直接使用 PyTorch FP32 在单条串行
 5. **纯 NumPy CTC 贪心解码**：
    - 在 `exp/bench_ort.py` 中以 `np.argmax` 与相邻布尔掩码直接完成去重与去空白（`blank_id=0`），去除 `torch.from_numpy` 包装与 PyTorch 运行时依赖，实现从 ORT 输出到 SentencePiece 解码的轻量纯 NumPy 链路。
 
-## 2.4 GPU 加速、长度分桶批处理与流式流水线（成员 B 衔接位）
+## 2.4 GPU 后端、长度分桶批处理与流式流水线（成员 B）
 
-> **[成员 B 衔接说明]**：本小节由成员 B 补充 Windows B（NVIDIA GPU）平台的进阶优化设计，包括：
-> - PyTorch FP32/FP16 与 ONNX Runtime CUDA 推理架构（`exp/bench_gpu.py`）；
-> - 短音频随机批处理与按时长排序长度分桶（Length Bucketing）的 padding 削减机制（`exp/bench_batch.py`）；
-> - 固定窗流式分块与“前端特征提取 / 后端推理”有界队列流水线重叠设计（`exp/bench_stream.py`）。
+Windows B（i7-14650HX + RTX 4060 Laptop 8 GiB）平台在保持与 CPU 端相同的确定性 200 条清单、`WavFrontend` 前端（Fbank + LFR-CMVN）与 JSON 日志契约的前提下，从“单条后端 → 批处理 → 流式”三个层级展开优化：
+
+1. **GPU 后端与数值精度对比（`exp/bench_gpu.py`）**：
+   - PyTorch 路径直接调用 `SenseVoiceSmall.inference(data_in=..., language="zh", use_itn=True, ban_emo_unk=False)`，`fp32` 为默认精度，`fp16` / `bf16` 在外层包 `torch.amp.autocast("cuda", dtype=...)`；
+   - ORT 路径使用 `onnxruntime-gpu` 的 CUDAExecutionProvider，建会话前将虚拟环境中 CUDA 13 运行时 DLL 目录前置到 `PATH` 并断言 `providers[0] == "CUDAExecutionProvider"`（避免静默回退 CPU）；`SessionOptions` 设 `intra/inter_op_num_threads=1`、`ORT_ENABLE_ALL`，输入 `speech [B,T,560] fp32` 与 `speech_lengths`，输出 `ctc_logits` / `encoder_out_lens` 后以纯 NumPy 贪心解码 + SentencePiece 还原文本。GPU 配置每次计时前后调用 `torch.cuda.synchronize()`。
+2. **批处理与长度分桶（`exp/bench_batch.py`）**：
+   - 在 ORT-CUDA 基础上按 `batch_size = 1/4/8/16` 组批。`--order random` 以固定种子 42 打乱清单；`--order bucket` 按 `(duration_s, id)` 升序排序，使同一批内音频长度接近；每批零填充到批内最长帧数 `(B, Tmax, 560)` 并以真实长度数组喂入，定义 `valid_frame_ratio = sum(lengths) / (B × Tmax)`；转录按原始索引还原清单顺序后再计算 CER，保证与单条结果可比。
+3. **流式分块与队列流水线（`exp/bench_stream.py`）**：
+   - 先整段读入音频隔离磁盘 I/O，再按分块函数切块：`fixed` 为 2.0 s 无重叠等长窗；`vad` 以 25 ms 帧 / 10 ms 帧移的 RMS 能量（阈值 -35 dB）检测静音，连续静音 ≥ 0.2 s 在静音中点切分，块长限制在 0.5–5.0 s（过短并入后块，超长强制等分）；
+   - `serial` 逐块串行执行“前端特征提取 → 后端 ORT-CUDA 推理”；`pipeline` 由生产者线程连续提取 Fbank+LFR-CMVN 并放入有界队列 `queue.Queue(maxsize=4)`，主线程消费并执行 GPU 推理，使 CPU 前端与 GPU 后端重叠；记录首块输出时间 `ttft_ms`、单块延迟（前端 + 排队 + 后端）与单条流总延迟；
+   - `--source long` 时由前 120 条短音频确定性拼接生成 10 段约 60 s 的长音频流（句间 0.3 s 静音，`LONG00`–`LONG09`），用于考察稳态流式行为。
+
+三层优化的共同逻辑是：GPU 单条推理受限于权重访存与 kernel 发射开销（`batch_size=1` 时算术强度仅约 42 FLOP/Byte），批处理分桶通过权重复用与削减 padding 提升有效算力利用率；流式则把长序列拆为短块并叠加前后端流水线，以有限的吞吐与准确率代价换取固定且低的首块延迟。
