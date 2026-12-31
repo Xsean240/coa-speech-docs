@@ -1,0 +1,35 @@
+{
+  "machine": "win-b",
+  "config": "gpu-pt-bf16",
+  "device": "cuda:0",
+  "dtype": "bf16",
+  "threads": null,
+  "batch_size": 1,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 200,
+  "total_audio_s": 1020.286,
+  "e2e_time_s": 11.3792,
+  "infer_time_s": 10.7549,
+  "rtf": 0.01054,
+  "latency_ms": {
+    "mean": 53.775,
+    "p50": 52.836,
+    "p95": 63.704
+  },
+  "e2e_latency_ms": {
+    "mean": 56.896,
+    "p50": 55.853,
+    "p95": 66.883
+  },
+  "throughput_audio_s_per_s": 94.867,
+  "peak_rss_mb": 2614.39,
+  "peak_vram_mb": 1400.73,
+  "cer": 0.0522,
+  "extra": {
+    "backend": "pytorch",
+    "amp": "bf16",
+    "torch_version": "2.16.0+cu132"
+  },
+  "timestamp": "2026-12-31T12:09:18.742189+00:00"
+}
