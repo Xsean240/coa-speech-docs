@@ -1,0 +1,79 @@
+{
+  "machine": "win-b",
+  "config": "stream-long-serial-vad",
+  "device": "cuda:0",
+  "dtype": "fp32",
+  "threads": null,
+  "batch_size": 1,
+  "warmup_runs": 5,
+  "repeat_runs": 3,
+  "n_utterances": 10,
+  "total_audio_s": 616.373,
+  "e2e_time_s": 13.1444,
+  "infer_time_s": 12.0304,
+  "rtf": 0.01952,
+  "latency_ms": {
+    "mean": 31.138,
+    "p50": 32.413,
+    "p95": 38.802
+  },
+  "e2e_latency_ms": {
+    "mean": 1314.436,
+    "p50": 1362.625,
+    "p95": 1578.409
+  },
+  "throughput_audio_s_per_s": 46.893,
+  "peak_rss_mb": 1642.34,
+  "peak_vram_mb": 1046.0,
+  "cer": 0.146,
+  "extra": {
+    "backend": "onnxruntime",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnx_file": "model.onnx",
+    "onnx_source": "FP32 exported from official iic/SenseVoiceSmall (upstream export.py flow)",
+    "graph_opt": "all",
+    "numpy_ctc": true,
+    "source": "long",
+    "long_audio": true,
+    "chunking": "vad",
+    "mode": "serial",
+    "pipeline": false,
+    "window_s": null,
+    "hop_s": null,
+    "vad_threshold_db": -35.0,
+    "min_silence_s": 0.2,
+    "max_chunk_s": 5.0,
+    "min_chunk_s": 0.5,
+    "queue_size": null,
+    "audio_preloaded": true,
+    "num_chunks": 422,
+    "chunks_per_stream": 42.2,
+    "chunk_duration_s_mean": 1.4606,
+    "ttft_ms": {
+      "mean": 33.666,
+      "p50": 34.824,
+      "p95": 42.091
+    },
+    "chunk_frontend_ms": {
+      "mean": 2.63,
+      "p50": 2.192,
+      "p95": 5.857
+    },
+    "chunk_infer_ms": {
+      "mean": 28.508,
+      "p50": 30.095,
+      "p95": 33.998
+    },
+    "frontend_time_s": 1.11,
+    "frontend_share": 0.0844,
+    "latency_scope": "latency_ms=per_chunk(frontend+queue+backend); e2e_latency_ms=per_stream",
+    "throughput_time_s": "e2e_wall",
+    "utt_per_s": 0.761,
+    "valid_frame_ratio": null,
+    "vram_method": "cudaMemGetInfo delta (torch.cuda.mem_get_info)"
+  },
+  "timestamp": "2026-12-31T12:28:22.042701+00:00"
+}
