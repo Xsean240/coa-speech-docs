@@ -100,9 +100,9 @@ tikz = r'''```{=latex}
 \node[box] (wav) {16 kHz WAV 音频};
 \node[box, right=of wav] (fe) {前端特征提取\\Fbank + LFR-CMVN};
 \node[box, right=of fe] (be) {运行后端选择};
-\node[box, below=10mm of be, xshift=-43mm, text width=42mm] (pt) {基线：PyTorch FP32\\（CPU 动态图前向）};
-\node[box, below=10mm of be, text width=42mm] (cpu) {成员 A：CPU 优化链路\\ORT（图优化 + Arena\\+ 绑核 + INT8）};
-\node[box, below=10mm of be, xshift=43mm, text width=42mm] (gpu) {成员 B：GPU 链路\\FP16 / ORT-CUDA /\\长度分桶 / 流式流水线};
+\node[box, below=10mm of be, xshift=-43mm, minimum width=42mm] (pt) {基线：PyTorch FP32\\（CPU 动态图前向）};
+\node[box, below=10mm of be, minimum width=42mm] (cpu) {成员 A：CPU 优化链路\\ORT（图优化 + Arena\\+ 绑核 + INT8）};
+\node[box, below=10mm of be, xshift=43mm, minimum width=42mm] (gpu) {成员 B：GPU 链路\\FP16 / ORT-CUDA /\\长度分桶 / 流式流水线};
 \node[box, below=12mm of cpu] (dec) {CTC 贪心解码与 BPE 文本还原};
 \node[box, below=of dec] (log) {统一 JSON 日志与微平均 CER 核算};
 \draw[->] (wav) -- (fe);
