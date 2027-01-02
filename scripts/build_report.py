@@ -17,14 +17,14 @@ FRONT_MD = """# 《计算机组成与体系结构》课程项目报告
 
 **题目名称**：语音小模型——SenseVoice-Small 跨平台推理加速与体系结构分析
 
-**队员信息**（贡献份额无需填写，将由教师侧 AI 分析三仓库 commit / PR 历史核定）
+**队员信息**
 
 | 角色 | 姓名 | 学号 |
 | :--- | :--- | :--- |
 | 组长（成员 A） | 王俊智 | 2024141530108 |
 | 组员 1（成员 B） | 王吉宇 | 2024141530090 |
 
-**仓库信息**（三仓库一律 public，评分结束后方可转私有）
+**仓库信息**
 
 | 项目 | 内容 |
 | :--- | :--- |
@@ -269,7 +269,7 @@ PREAMBLE = r'''% 《计算机组成与体系结构》课程项目报告（完整
 \end{center}
 \vspace{6pt}
 
-\noindent{\heiti\bfseries 队员信息（贡献份额无需填写，将由教师侧 AI 分析三仓库 commit / PR 历史核定）}
+\noindent{\heiti\bfseries 队员信息}
 \begin{center}
 \begin{tabular}{|l|l|l|}
 \hline
@@ -280,7 +280,7 @@ PREAMBLE = r'''% 《计算机组成与体系结构》课程项目报告（完整
 \end{center}
 \vspace{6pt}
 
-\noindent{\heiti\bfseries 仓库信息（三仓库一律 public，评分结束后方可转私有）}
+\noindent{\heiti\bfseries 仓库信息}
 \begin{center}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{4.8cm}|p{10.2cm}|}
 \hline
