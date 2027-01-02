@@ -44,4 +44,4 @@
 4. **JSON 日志契约与文件命名**：字段冻结为 `machine/config/device/dtype/threads/batch_size/warmup_runs/repeat_runs/n_utterances/total_audio_s/e2e_time_s/infer_time_s/rtf/latency_ms{mean,p50,p95}/e2e_latency_ms/throughput_audio_s_per_s/peak_rss_mb/peak_vram_mb/cer/extra`（`save_bench_result()` 追加 UTC `timestamp`）；成员 A 日志命名 `logs/fedora-thinkpad_<config>.json`，成员 B 日志命名 `logs/win-b_<config>.json`，均直接提交至资料仓库。
 5. **验证与复现**：
    - 单元测试 `tests/test_exp_pipeline.py`（27 项）覆盖随机/分桶排序与输出还原、固定窗/VAD 分块边界、CER 规范化与计算、冻结 JSON 契约，以及 `logs/win-b_*.json` 实际日志的契约校验；
-   - `scripts/run_fedora_all.sh --smoke`（成员 A）与 `scripts/run_win_all.ps1 -Smoke`（成员 B）分别提供两平台的端到端冒烟复现入口（8 条音频、warmup/repeats=1），全量模式即可重新生成全部正式日志；`figures/plot_results.py` 直接读取 `logs/` 原始 JSON 与 `perf` 文本生成报告全部图表。
+   - `scripts/run_fedora_all.sh --smoke`（成员 A，内置样例）与 `scripts/run_win_all.ps1 -Smoke`（成员 B，前 8 条短音频、warmup/repeats=1）分别提供两平台的端到端冒烟复现入口，全量模式即可重新生成全部正式日志；`figures/plot_results.py` 直接读取 `logs/` 原始 JSON 与 `perf` 文本生成报告全部图表。

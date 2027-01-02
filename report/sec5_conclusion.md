@@ -20,6 +20,6 @@
 
 ## 5.3 工程交付与可复现性
 
-- **核心仓库** `Xsean240/SenseVoice`：`exp/bench_gpu.py`、`exp/bench_batch.py`、`exp/bench_stream.py` 覆盖 GPU 后端、批处理分桶与流式流水线，`exp/prepare_data.py`、`exp/eval_cer.py` 负责确定性抽样与微平均 CER，`tests/test_exp_pipeline.py` 共 27 项单元测试全部通过（含分块边界、输出还原、CER 规范化与 `logs/win-b_*.json` 契约校验），`scripts/run_win_all.ps1 -Smoke` 实测端到端零报错（10 个冒烟配置 + CER 回填），全量模式可一键复现 B2/B3 全部 20 组正式配置。
+- **核心仓库** `Xsean240/SenseVoice`：成员 A（组长）实现 `exp/common.py`、`exp/bench_baseline.py`、`exp/export_onnx.py`、`exp/bench_ort.py`、`exp/profile_hw.py`、`scripts/run_perf_fedora.sh` 与 `scripts/run_fedora_all.sh`（支持 `--smoke` 冒烟与全量 CPU/`perf` 复现），并完善 `utils/model_bin.py` 与 `tests/test_model_bin_batch.py` 内存波形批处理测试；成员 B（组员 1）实现 `exp/prepare_data.py`、`exp/eval_cer.py`、`exp/bench_gpu.py`、`exp/bench_batch.py`、`exp/bench_stream.py`、`tests/test_exp_pipeline.py`（27 项单元与契约校验测试）与 `scripts/run_win_all.ps1`（`-Smoke` 冒烟与全量 20 组 GPU/批处理/流式复现）。仓库核心单元测试（共 46 项 pytest）全部通过。
 - **资料仓库** `Xsean240/coa-speech-docs`：`logs/` 保存 CPU 10 份配置日志、`perf` 原始计数、WinB 4 份 GPU 日志 + 8 份批处理日志 + 8 份流式日志及环境清单；`figures/plot_results.py` 直接读取原始日志生成 7 组高分辨率 PNG/PDF 图表（`fig1_cpu_ablation`、`fig2_cpu_thread_scaling`、`fig3_cpu_roofline`、`fig4_cpu_vs_gpu`、`fig5_batch_bucketing`、`fig6_streaming_and_cer`、`fig7_perf_counters`）；所有数值均来自真实运行日志与脚本核算，未使用任何未经实测的估算值。
 - **协作方式**：两位成员按平台与模块互斥分工，所有代码与日志经独立功能分支 + 组内 Pull Request 互审合并，全程保留提交历史与 AI 使用核验记录，满足课程对优化效果、代码质量与可复现性、项目报告和提交规范的要求。
